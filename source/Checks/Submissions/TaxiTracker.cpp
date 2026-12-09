@@ -1,10 +1,10 @@
 #include "TaxiTracker.h"
+#include "ScriptGlobals.h"
 #include <eModelID.h>
-#include <cstdint>
 
 namespace
 {
-	constexpr uintptr_t TAXI_FARES_ADDR = 0xA49C30;
+	constexpr int TAXI_FARES_GLOBAL = 180;
 }
 
 TaxiTracker::TaxiTracker(int t_submissionID)
@@ -26,7 +26,7 @@ void TaxiTracker::enforceSubmissionReward()
 
 float TaxiTracker::getProgress() const
 {
-	return static_cast<float>(*reinterpret_cast<int32_t*>(TAXI_FARES_ADDR));
+	return static_cast<float>(ScriptGlobals::read(TAXI_FARES_GLOBAL));
 }
 
 bool TaxiTracker::isVehicleValid(int t_modelId) const
