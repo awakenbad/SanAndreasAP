@@ -13,6 +13,7 @@
 namespace
 {
 	int g_missionsRequired = 0;
+	bool g_countsReceived = false;
 
 	constexpr int RIOT_ADDRESS = 74327;
 	constexpr int RIOT_SWEET_LOCATE = RIOT_ADDRESS + 184;
@@ -99,6 +100,11 @@ void EndOfTheLine::install(const BranchProgress& t_progress)
 	ScriptCommandHook::replaceCommand(COMMAND_LOCATE_CHAR_ON_FOOT_3D, &takeShortcut);
 }
 
+void EndOfTheLine::setCountsReceived(bool t_countsReceived)
+{
+	g_countsReceived = t_countsReceived;
+}
+
 void EndOfTheLine::setMissionsRequired(int t_count)
 {
 	g_missionsRequired = t_count;
@@ -125,12 +131,14 @@ bool EndOfTheLine::markerAt(const CVector& t_position)
 	return t_position.Distance2D(MARKER_POSITION) <= BLIP_TOLERANCE;
 }
 
-int EndOfTheLine::missionsCompleted()
+int EndOfTheLine::progressCount()
 {
-	return g_progress ? g_progress->completedMissionCount() : 0;
+	if (!g_progress) return 0;
+
+	return g_countsReceived ? g_progress->receivedItemCount() : g_progress->completedMissionCount();
 }
 
 bool EndOfTheLine::unlocked()
 {
-	return configured() && missionsCompleted() >= g_missionsRequired;
+	return configured() && progressCount() >= g_missionsRequired;
 }

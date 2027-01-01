@@ -51,6 +51,13 @@ int BranchProgress::received(const std::string& t_branch) const
 	return received == m_received.end() ? 0 : received->second;
 }
 
+int BranchProgress::receivedItemCount() const
+{
+	int total = 0;
+	for (const auto& entry : m_received) total += entry.second;
+	return total;
+}
+
 bool BranchProgress::missionCompleted(int t_missionId) const
 {
 	return m_completedMissions.count(t_missionId) != 0;
