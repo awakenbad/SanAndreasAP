@@ -1,6 +1,7 @@
 #include "Mod.h"
 #include "ModSettings.h"
 #include "CleoCheck.h"
+#include "MainScriptCheck.h"
 #include "PlayerControl.h"
 #include "APProtocol.h"
 #include "ItemEffects.h"
@@ -236,7 +237,8 @@ void Mod::updateMenuState()
         }
     }
 
-    MenuGate::update(SaveRedirect::isActive() && !CleoCheck::isOutdatedCleoLoaded());
+    MenuGate::update(SaveRedirect::isActive() && !CleoCheck::isOutdatedCleoLoaded()
+        && !MainScriptCheck::isWrongVersion());
 }
 
 void Mod::parseIncomingMessages()
@@ -574,6 +576,12 @@ void Mod::drawMenuOverlay()
         CFont::SetColor(CRGBA(220, 180, 60, 255));
         CFont::PrintString(SCREEN_MULTIPLIER(20.0f), bottom - SCREEN_MULTIPLIER(165.0f),
             "CLEO 4 or older detected - update to CLEO 5 or remove CLEO.asi to play");
+    }
+    else if (MainScriptCheck::isWrongVersion())
+    {
+        CFont::SetColor(CRGBA(220, 180, 60, 255));
+        CFont::PrintString(SCREEN_MULTIPLIER(20.0f), bottom - SCREEN_MULTIPLIER(165.0f),
+            "main.scm is not version 1.0 US - downpatch the game to play");
     }
     else if (MenuGate::shouldExplainBlock())
     {
